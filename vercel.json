@@ -1,0 +1,39 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/moodboard.js": { "maxDuration": 300, "memory": 1024 },
+    "api/music.js": { "maxDuration": 300, "memory": 1024 },
+    "api/regenerate-photo.js": { "maxDuration": 300, "memory": 1024 },
+    "api/deploy-qr.js": { "maxDuration": 60, "memory": 1024 },
+    "api/song-prompt.js": { "maxDuration": 90, "memory": 1024 },
+    "api/explore.js": { "maxDuration": 120, "memory": 1024, "includeFiles": "data/**" },
+    "api/coach.js": { "maxDuration": 60, "memory": 1024, "includeFiles": "data/**" },
+    "api/gallery.js": { "maxDuration": 30, "memory": 1024 },
+    "api/careers.js": { "maxDuration": 30, "includeFiles": "data/**" },
+    "api/job-detail.js": { "maxDuration": 30, "includeFiles": "data/**" },
+    "api/job-search.js": { "maxDuration": 30, "includeFiles": "data/**" }
+  },
+  "rewrites": [
+    {
+      "source": "/((?!api/|img/|assets/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; media-src 'self' https://*.supabase.co; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https://*.supabase.co; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+        },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(self), microphone=(), geolocation=()" }
+      ]
+    }
+  ]
+}

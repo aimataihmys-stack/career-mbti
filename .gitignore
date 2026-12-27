@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.unlazy/
+.DS_Store
+.vercel/
+.env*
+!.env.example
+*.log
+*.pem
+*.key
+*service-account*.json
+*service_account*.json

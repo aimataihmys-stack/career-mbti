@@ -1,0 +1,765 @@
+{
+  "_comment": "8개 성향분야 → 커리어넷 직업백과 큐레이션(각 10개). searchName은 실 API(searchJobNm) 부분일치용, boostTraits는 18개 성향문자(Z C B D I E L H T O F M W S A R K P) 중 그 직업과 어울리는 2-3개. api/careers.js가 사용자 6자리 코드와 boostTraits 교집합으로 가중 정렬.",
+  "fields": {
+    "tech": {
+      "label": "디지털·IT",
+      "jobs": [
+        {
+          "name": "소프트웨어개발자",
+          "searchName": "소프트웨어개발자",
+          "boostTraits": [
+            "L",
+            "D",
+            "P"
+          ]
+        },
+        {
+          "name": "인공지능엔지니어",
+          "searchName": "인공지능",
+          "boostTraits": [
+            "L",
+            "I",
+            "P"
+          ]
+        },
+        {
+          "name": "정보보호전문가",
+          "searchName": "정보보호",
+          "boostTraits": [
+            "L",
+            "D",
+            "K"
+          ]
+        },
+        {
+          "name": "데이터마이너",
+          "searchName": "데이터마이너",
+          "boostTraits": [
+            "L",
+            "D",
+            "P"
+          ]
+        },
+        {
+          "name": "게임개발자",
+          "searchName": "게임개발자",
+          "boostTraits": [
+            "I",
+            "L",
+            "E"
+          ]
+        },
+        {
+          "name": "웹개발자",
+          "searchName": "웹개발자",
+          "boostTraits": [
+            "L",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "name": "로봇연구원",
+          "searchName": "로봇",
+          "boostTraits": [
+            "L",
+            "I",
+            "D"
+          ]
+        },
+        {
+          "name": "네트워크엔지니어",
+          "searchName": "네트워크",
+          "boostTraits": [
+            "D",
+            "L",
+            "K"
+          ]
+        },
+        {
+          "name": "클라우드시스템엔지니어",
+          "searchName": "클라우드",
+          "boostTraits": [
+            "L",
+            "D",
+            "K"
+          ]
+        },
+        {
+          "name": "블록체인전문가",
+          "searchName": "블록체인",
+          "boostTraits": [
+            "L",
+            "I",
+            "P"
+          ]
+        }
+      ]
+    },
+    "art": {
+      "label": "디자인·예술",
+      "jobs": [
+        {
+          "name": "웹툰작가",
+          "searchName": "웹툰작가",
+          "boostTraits": [
+            "I",
+            "H",
+            "S"
+          ]
+        },
+        {
+          "name": "일러스트레이터",
+          "searchName": "일러스트레이터",
+          "boostTraits": [
+            "I",
+            "S",
+            "F"
+          ]
+        },
+        {
+          "name": "UX디자인컨설턴트",
+          "searchName": "UX",
+          "boostTraits": [
+            "I",
+            "D",
+            "T"
+          ]
+        },
+        {
+          "name": "그래픽디자이너",
+          "searchName": "그래픽디자이너",
+          "boostTraits": [
+            "I",
+            "D",
+            "F"
+          ]
+        },
+        {
+          "name": "3D컴퓨터그래픽디자이너",
+          "searchName": "컴퓨터그래픽디자이너",
+          "boostTraits": [
+            "I",
+            "D",
+            "P"
+          ]
+        },
+        {
+          "name": "애니메이터",
+          "searchName": "애니메이터",
+          "boostTraits": [
+            "I",
+            "E",
+            "F"
+          ]
+        },
+        {
+          "name": "건축가",
+          "searchName": "건축가",
+          "boostTraits": [
+            "I",
+            "D",
+            "O"
+          ]
+        },
+        {
+          "name": "제품디자이너",
+          "searchName": "제품디자이너",
+          "boostTraits": [
+            "I",
+            "D",
+            "T"
+          ]
+        },
+        {
+          "name": "패션디자이너",
+          "searchName": "패션디자이너",
+          "boostTraits": [
+            "I",
+            "F",
+            "T"
+          ]
+        },
+        {
+          "name": "편집기사",
+          "searchName": "편집",
+          "boostTraits": [
+            "I",
+            "D",
+            "E"
+          ]
+        }
+      ]
+    },
+    "idea": {
+      "label": "기획·경영",
+      "jobs": [
+        {
+          "name": "스타트업창업가",
+          "searchName": "스타트업창업가",
+          "boostTraits": [
+            "Z",
+            "R",
+            "I"
+          ]
+        },
+        {
+          "name": "마케팅전문가",
+          "searchName": "마케팅전문가",
+          "boostTraits": [
+            "Z",
+            "I",
+            "W"
+          ]
+        },
+        {
+          "name": "서비스기획자",
+          "searchName": "서비스기획자",
+          "boostTraits": [
+            "I",
+            "O",
+            "L"
+          ]
+        },
+        {
+          "name": "경영컨설턴트",
+          "searchName": "경영컨설턴트",
+          "boostTraits": [
+            "L",
+            "O",
+            "P"
+          ]
+        },
+        {
+          "name": "광고기획자",
+          "searchName": "광고기획자",
+          "boostTraits": [
+            "Z",
+            "I",
+            "W"
+          ]
+        },
+        {
+          "name": "브랜드매니저",
+          "searchName": "브랜드매니저",
+          "boostTraits": [
+            "I",
+            "O",
+            "Z"
+          ]
+        },
+        {
+          "name": "경영기획자",
+          "searchName": "경영기획자",
+          "boostTraits": [
+            "O",
+            "L",
+            "I"
+          ]
+        },
+        {
+          "name": "시장및여론조사전문가",
+          "searchName": "여론조사",
+          "boostTraits": [
+            "D",
+            "L",
+            "P"
+          ]
+        },
+        {
+          "name": "전자상거래전문가",
+          "searchName": "전자상거래",
+          "boostTraits": [
+            "O",
+            "E",
+            "I"
+          ]
+        },
+        {
+          "name": "홍보전문가",
+          "searchName": "홍보전문가",
+          "boostTraits": [
+            "Z",
+            "W",
+            "I"
+          ]
+        }
+      ]
+    },
+    "nature": {
+      "label": "과학·자연",
+      "jobs": [
+        {
+          "name": "환경공학기술자",
+          "searchName": "환경공학",
+          "boostTraits": [
+            "L",
+            "I",
+            "K"
+          ]
+        },
+        {
+          "name": "생물공학연구원",
+          "searchName": "생물공학",
+          "boostTraits": [
+            "L",
+            "D",
+            "P"
+          ]
+        },
+        {
+          "name": "항공우주공학기술자",
+          "searchName": "항공우주공학",
+          "boostTraits": [
+            "L",
+            "I",
+            "D"
+          ]
+        },
+        {
+          "name": "신약개발연구원",
+          "searchName": "신약개발연구원",
+          "boostTraits": [
+            "L",
+            "D",
+            "P"
+          ]
+        },
+        {
+          "name": "생물학연구원",
+          "searchName": "생물학연구원",
+          "boostTraits": [
+            "L",
+            "I",
+            "S"
+          ]
+        },
+        {
+          "name": "스마트팜운영자",
+          "searchName": "스마트팜",
+          "boostTraits": [
+            "E",
+            "D",
+            "K"
+          ]
+        },
+        {
+          "name": "수의사",
+          "searchName": "수의사",
+          "boostTraits": [
+            "D",
+            "H",
+            "L"
+          ]
+        },
+        {
+          "name": "기상연구원",
+          "searchName": "기상연구원",
+          "boostTraits": [
+            "D",
+            "L",
+            "P"
+          ]
+        },
+        {
+          "name": "식품공학기술자",
+          "searchName": "식품공학",
+          "boostTraits": [
+            "D",
+            "L",
+            "P"
+          ]
+        },
+        {
+          "name": "해양학연구원",
+          "searchName": "해양학",
+          "boostTraits": [
+            "L",
+            "I",
+            "R"
+          ]
+        }
+      ]
+    },
+    "heart": {
+      "label": "교육·사회",
+      "jobs": [
+        {
+          "name": "상담전문가",
+          "searchName": "상담",
+          "boostTraits": [
+            "H",
+            "W",
+            "A"
+          ]
+        },
+        {
+          "name": "중등학교교사",
+          "searchName": "중등학교교사",
+          "boostTraits": [
+            "H",
+            "W",
+            "O"
+          ]
+        },
+        {
+          "name": "사회복지사",
+          "searchName": "사회복지사",
+          "boostTraits": [
+            "H",
+            "A",
+            "W"
+          ]
+        },
+        {
+          "name": "인사담당자",
+          "searchName": "인사담당자",
+          "boostTraits": [
+            "O",
+            "W",
+            "A"
+          ]
+        },
+        {
+          "name": "직업상담및취업알선원",
+          "searchName": "직업상담",
+          "boostTraits": [
+            "H",
+            "W",
+            "A"
+          ]
+        },
+        {
+          "name": "언어치료사",
+          "searchName": "언어치료사",
+          "boostTraits": [
+            "H",
+            "D",
+            "A"
+          ]
+        },
+        {
+          "name": "유치원교사",
+          "searchName": "유치원교사",
+          "boostTraits": [
+            "H",
+            "W",
+            "A"
+          ]
+        },
+        {
+          "name": "간호사",
+          "searchName": "간호사",
+          "boostTraits": [
+            "H",
+            "D",
+            "A"
+          ]
+        },
+        {
+          "name": "평생교육사",
+          "searchName": "평생교육사",
+          "boostTraits": [
+            "H",
+            "O",
+            "W"
+          ]
+        },
+        {
+          "name": "진로진학상담교사",
+          "searchName": "진로진학상담교사",
+          "boostTraits": [
+            "H",
+            "W",
+            "I"
+          ]
+        }
+      ]
+    },
+    "explore": {
+      "label": "탐구·분석",
+      "jobs": [
+        {
+          "name": "범죄심리분석관",
+          "searchName": "프로파일러",
+          "boostTraits": [
+            "L",
+            "T",
+            "P"
+          ]
+        },
+        {
+          "name": "펀드매니저",
+          "searchName": "펀드매니저",
+          "boostTraits": [
+            "L",
+            "R",
+            "P"
+          ]
+        },
+        {
+          "name": "디지털포렌식수사관",
+          "searchName": "디지털포렌식수사관",
+          "boostTraits": [
+            "L",
+            "D",
+            "P"
+          ]
+        },
+        {
+          "name": "공인회계사",
+          "searchName": "공인회계사",
+          "boostTraits": [
+            "D",
+            "L",
+            "K"
+          ]
+        },
+        {
+          "name": "감정평가사",
+          "searchName": "감정평가사",
+          "boostTraits": [
+            "D",
+            "L",
+            "P"
+          ]
+        },
+        {
+          "name": "세무사",
+          "searchName": "세무사",
+          "boostTraits": [
+            "D",
+            "L",
+            "K"
+          ]
+        },
+        {
+          "name": "법의학자",
+          "searchName": "법의학자",
+          "boostTraits": [
+            "L",
+            "D",
+            "P"
+          ]
+        },
+        {
+          "name": "투자분석가",
+          "searchName": "투자분석",
+          "boostTraits": [
+            "L",
+            "D",
+            "P"
+          ]
+        },
+        {
+          "name": "통계학연구원",
+          "searchName": "통계학",
+          "boostTraits": [
+            "D",
+            "L",
+            "P"
+          ]
+        },
+        {
+          "name": "빅데이터전문가",
+          "searchName": "빅데이터",
+          "boostTraits": [
+            "D",
+            "L",
+            "T"
+          ]
+        }
+      ]
+    },
+    "action": {
+      "label": "스포츠·현장",
+      "jobs": [
+        {
+          "name": "운동선수",
+          "searchName": "운동선수",
+          "boostTraits": [
+            "E",
+            "R",
+            "S"
+          ]
+        },
+        {
+          "name": "경찰관",
+          "searchName": "경찰관",
+          "boostTraits": [
+            "E",
+            "R",
+            "W"
+          ]
+        },
+        {
+          "name": "소방관",
+          "searchName": "소방관",
+          "boostTraits": [
+            "E",
+            "R",
+            "W"
+          ]
+        },
+        {
+          "name": "스포츠트레이너",
+          "searchName": "스포츠트레이너",
+          "boostTraits": [
+            "E",
+            "H",
+            "W"
+          ]
+        },
+        {
+          "name": "직업군인",
+          "searchName": "직업군인",
+          "boostTraits": [
+            "E",
+            "O",
+            "W"
+          ]
+        },
+        {
+          "name": "응급구조사",
+          "searchName": "응급구조사",
+          "boostTraits": [
+            "E",
+            "D",
+            "W"
+          ]
+        },
+        {
+          "name": "물류관리사",
+          "searchName": "물류관리",
+          "boostTraits": [
+            "O",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "name": "비행기조종사",
+          "searchName": "비행기조종",
+          "boostTraits": [
+            "E",
+            "D",
+            "R"
+          ]
+        },
+        {
+          "name": "체육교사",
+          "searchName": "체육교사",
+          "boostTraits": [
+            "E",
+            "W",
+            "H"
+          ]
+        },
+        {
+          "name": "운동감독",
+          "searchName": "운동감독",
+          "boostTraits": [
+            "E",
+            "W",
+            "R"
+          ]
+        }
+      ]
+    },
+    "media": {
+      "label": "미디어·방송",
+      "jobs": [
+        {
+          "name": "개인미디어콘텐츠제작자",
+          "searchName": "크리에이터",
+          "boostTraits": [
+            "Z",
+            "I",
+            "F"
+          ]
+        },
+        {
+          "name": "방송연출가",
+          "searchName": "방송연출가",
+          "boostTraits": [
+            "Z",
+            "I",
+            "O"
+          ]
+        },
+        {
+          "name": "아나운서",
+          "searchName": "아나운서",
+          "boostTraits": [
+            "Z",
+            "D",
+            "W"
+          ]
+        },
+        {
+          "name": "연기자",
+          "searchName": "연기자",
+          "boostTraits": [
+            "Z",
+            "E",
+            "I"
+          ]
+        },
+        {
+          "name": "가수",
+          "searchName": "가수",
+          "boostTraits": [
+            "Z",
+            "E",
+            "R"
+          ]
+        },
+        {
+          "name": "쇼핑호스트",
+          "searchName": "쇼핑호스트",
+          "boostTraits": [
+            "Z",
+            "E",
+            "W"
+          ]
+        },
+        {
+          "name": "구성작가",
+          "searchName": "구성작가",
+          "boostTraits": [
+            "I",
+            "D",
+            "F"
+          ]
+        },
+        {
+          "name": "기자",
+          "searchName": "기자",
+          "boostTraits": [
+            "Z",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "name": "성우",
+          "searchName": "성우",
+          "boostTraits": [
+            "Z",
+            "I",
+            "E"
+          ]
+        },
+        {
+          "name": "연극연출가",
+          "searchName": "연극연출",
+          "boostTraits": [
+            "Z",
+            "I",
+            "O"
+          ]
+        }
+      ]
+    }
+  }
+}

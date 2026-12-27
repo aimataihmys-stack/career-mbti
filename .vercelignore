@@ -1,0 +1,11 @@
+.unlazy/
+.env
+.env.local
+.git/
+tests/
+scripts/verify-*.mjs
+supabase/
+AGENTS.md
+GEMINI.md
+src/templates/
+*.log
